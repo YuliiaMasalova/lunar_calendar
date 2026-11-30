@@ -32,6 +32,8 @@ export interface DayCategories {
 export interface DayContent {
   lunar_day_number: number;
   motto: string;
+  /** Symbol of the lunar day from the KB (e.g. "Слон, Книга, Золотой ключик"). */
+  symbol?: string;
   zodiac_info?: string;
   categories: DayCategories;
   planetary_aspects: PlanetaryAspect[];
