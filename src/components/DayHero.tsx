@@ -7,13 +7,15 @@ interface DayHeroProps {
   astro: AstroData;
   motto: string;
   eyebrow: string;
+  /** Symbol of each active lunar day, in order (one entry per day of a double/triple day). */
+  symbols?: { lunarDay: number; symbol: string }[];
 }
 
 // A dark halo around the small hero lines: lifts them off the moon's bright dots.
 const SHADOW = '[text-shadow:0_0_10px_theme(colors.bg.primary),0_0_2px_theme(colors.bg.primary)]';
 
 /** SPEC §5.2.1 — hero block: glow + dotted moon in the real phase of the shown date. */
-export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
+export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
   const { t } = useTranslation();
   const days = astro.lunar_days.join('/');
   const signName = t(`zodiac.${astro.zodiac_sign}`);
@@ -41,6 +43,32 @@ export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
         <h1 className="text-display-cal text-text-primary md:text-display-lunar">
           {t('daily:lunarDay', { days })}
         </h1>
+
+        {/* Symbol of the day, right under the lunar day it belongs to. With several lunar
+            days each symbol is prefixed by its day so it is clear which is which. */}
+        {symbols.length > 0 && (
+          <p
+            // Phones: label and each lunar day on their own lines; wider screens: one line.
+            className={`flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-baseline md:justify-center md:gap-x-12 ${SHADOW}`}
+          >
+            <span className="text-label-sm uppercase tracking-[0.2em] text-text-tertiary">
+              {t('daily:symbolOfDay')}
+            </span>
+            {symbols.map((s, i) => (
+              <span key={s.lunarDay} className="text-label-md text-text-primary">
+                {symbols.length > 1 && (
+                  <span className="text-text-tertiary">
+                    {s.lunarDay} {t('calendar:lunarDaySuffix')} —{' '}
+                  </span>
+                )}
+                {s.symbol}
+                {i < symbols.length - 1 && (
+                  <span className="ml-12 hidden text-text-tertiary md:inline">/</span>
+                )}
+              </span>
+            ))}
+          </p>
+        )}
 
         <div className={`flex flex-wrap items-center justify-center gap-8 text-accent ${SHADOW}`}>
           <span className="text-label-md tracking-[0.15em]">{t('daily:moonIn')}</span>

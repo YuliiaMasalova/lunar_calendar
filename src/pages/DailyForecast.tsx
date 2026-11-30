@@ -71,6 +71,9 @@ export function DailyForecast() {
             astro={astroQuery.data}
             motto={dayCard.blocks[0]?.content.motto ?? ''}
             eyebrow={eyebrow}
+            symbols={dayCard.blocks.flatMap((b) =>
+              b.content.symbol ? [{ lunarDay: b.lunarDay, symbol: b.content.symbol }] : [],
+            )}
           />
 
           {dayCard.fallback && (

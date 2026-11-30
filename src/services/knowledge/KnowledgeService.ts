@@ -210,6 +210,7 @@ function buildDayContent(
   return {
     lunar_day_number: lunarDay,
     motto: transit?.motto ?? kb.title,
+    symbol: kb.symbol,
     zodiac_info: transit?.description,
     categories: {
       health_and_body: {
