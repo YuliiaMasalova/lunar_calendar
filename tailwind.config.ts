@@ -101,6 +101,9 @@ const config: Config = {
         'display-lunar': ['76px', { lineHeight: '96px', fontWeight: '600' }],
         'display-cal': ['32px', { lineHeight: '48px', fontWeight: '600' }],
         'mobile-cal-date': ['36px', { lineHeight: '40px', fontWeight: '600' }],
+        // Hero moon-sign line on desktop (24px, chosen over the Figma 32px so it does not
+        // compete with the lunar-day title).
+        'label-lg': ['24px', { lineHeight: '32px', fontWeight: '500' }],
         'label-md': ['16px', { lineHeight: '24px', fontWeight: '500' }],
         'label-md-regular': ['16px', { lineHeight: '24px', fontWeight: '400' }],
         'label-md-strong': ['16px', { lineHeight: '24px', fontWeight: '700' }],
