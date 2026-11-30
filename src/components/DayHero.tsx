@@ -9,6 +9,9 @@ interface DayHeroProps {
   eyebrow: string;
 }
 
+// A dark halo around the small hero lines: lifts them off the moon's bright dots.
+const SHADOW = '[text-shadow:0_0_10px_theme(colors.bg.primary),0_0_2px_theme(colors.bg.primary)]';
+
 /** SPEC §5.2.1 — hero block: glow + dotted moon in the real phase of the shown date. */
 export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
   const { t } = useTranslation();
@@ -25,7 +28,13 @@ export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
     <section className="relative px-16 py-40 text-center md:py-[110px]">
       <HeroBackground phaseAngle={astro.moon_phase_angle} latitude={astro.location.lat} />
       <div className="relative z-10 flex flex-col items-center gap-16">
-        <p className="text-label-sm uppercase tracking-[0.2em] text-status-favorable">
+        {/* Shade between the moon and the text (inside this stacking context, so it sits
+            above the moon but below the words). */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute -inset-x-48 -inset-y-40 -z-10 bg-hero-scrim opacity-60 md:opacity-100"
+        />
+        <p className={`text-label-sm uppercase tracking-[0.2em] text-status-favorable ${SHADOW}`}>
           {eyebrow}
         </p>
 
@@ -33,7 +42,7 @@ export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
           {t('daily:lunarDay', { days })}
         </h1>
 
-        <div className="flex flex-wrap items-center justify-center gap-8 text-accent">
+        <div className={`flex flex-wrap items-center justify-center gap-8 text-accent ${SHADOW}`}>
           <span className="text-label-md tracking-[0.15em]">{t('daily:moonIn')}</span>
           <span className="flex items-center gap-8 text-label-md tracking-[0.15em]">
             {signName.toUpperCase()}
@@ -47,7 +56,7 @@ export function DayHero({ astro, motto, eyebrow }: DayHeroProps) {
           )}
         </div>
 
-        <p className="max-w-2xl text-label-md-regular text-text-secondary">{motto}</p>
+        <p className={`max-w-2xl text-label-md-regular text-text-secondary ${SHADOW}`}>{motto}</p>
       </div>
     </section>
   );
