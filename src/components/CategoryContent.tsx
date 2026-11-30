@@ -37,7 +37,7 @@ export function CategoryContent({ blocks, category }: CategoryContentProps) {
   const hasSwitcher = blocks.length > 1;
 
   return (
-    <div className="rounded-xl border border-border-secondary bg-card-primary p-32 shadow-card">
+    <div className="rounded-xl border border-border-secondary bg-card-primary backdrop-blur-md p-32 shadow-card">
       <div className="mb-24 flex flex-wrap items-center gap-12 border-b border-border-secondary pb-16">
         <span
           className={`inline-block h-16 w-16 rounded-full ${CATEGORY_DOT[category]}`}

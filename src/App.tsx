@@ -1,6 +1,7 @@
 import { Navigate, Route, Routes } from 'react-router-dom';
 import { Header } from './components/Header';
 import { Footer } from './components/Footer';
+import { Starfield } from './components/Starfield';
 import { DailyForecast } from './pages/DailyForecast';
 import { MonthlyCalendar } from './pages/MonthlyCalendar';
 import { todayISO } from './utils/date';
@@ -8,6 +9,7 @@ import { todayISO } from './utils/date';
 export function App() {
   return (
     <div className="flex min-h-full flex-col">
+      <Starfield />
       <Header />
       <main className="flex-1">
         <Routes>

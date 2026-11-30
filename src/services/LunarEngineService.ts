@@ -26,6 +26,7 @@ export class AstronomyLunarEngine implements LunarEngineService {
       lunar_day_transition_time: c.lunarDayTransitionTime,
       lunar_day_spans: c.lunarDaySpans,
       moon_phase: c.moonPhase,
+      moon_phase_angle: c.phaseAngle,
       illumination_percent: c.illuminationPercent,
       zodiac_sign: c.zodiacSign,
       zodiac_transition_sign: c.zodiacTransitionSign,

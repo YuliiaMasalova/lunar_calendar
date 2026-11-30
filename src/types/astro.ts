@@ -64,6 +64,8 @@ export interface AstroData {
   /** Start/end of every lunar day active during this local date (may begin/end on other dates). */
   lunar_day_spans: LunarDaySpan[];
   moon_phase: MoonPhase;
+  /** Sun–Moon elongation at local noon, 0–360° (0 New, 90 First Quarter, 180 Full, 270 Last Quarter). */
+  moon_phase_angle: number;
   illumination_percent: number;
   zodiac_sign: ZodiacSign;
   zodiac_transition_sign: ZodiacSign | null;

@@ -146,6 +146,10 @@ const config: Config = {
         // §9.13 radial purple glow behind hero
         'hero-glow':
           'radial-gradient(circle at 50% 40%, #a88bff26 0%, rgba(168,139,255,0) 60%)',
+        // Soft bg/primary (#0d1320) shade behind the hero text, so the small lines stay
+        // readable over a bright full moon while the moon's limb keeps its brightness.
+        'hero-scrim':
+          'radial-gradient(ellipse at center, #0d1320b3 0%, #0d132080 45%, #0d132000 72%)',
       },
     },
   },

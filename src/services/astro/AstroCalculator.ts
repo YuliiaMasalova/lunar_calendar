@@ -29,6 +29,7 @@ export interface AstroComputation {
   lunarDayTransitionTime: string | null;
   lunarDaySpans: LunarDaySpan[];
   moonPhase: MoonPhase;
+  phaseAngle: number;
   illuminationPercent: number;
   zodiacSign: ZodiacSign;
   zodiacTransitionSign: ZodiacSign | null;
@@ -487,6 +488,7 @@ export function computeAstro(
     lunarDayTransitionTime,
     lunarDaySpans: lunarDaySpansToday,
     moonPhase,
+    phaseAngle,
     illuminationPercent,
     zodiacSign,
     zodiacTransitionSign,

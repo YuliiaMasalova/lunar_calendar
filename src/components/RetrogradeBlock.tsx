@@ -10,7 +10,7 @@ interface RetrogradeBlockProps {
 export function RetrogradeBlock({ items }: RetrogradeBlockProps) {
   const { t } = useTranslation();
   return (
-    <section className="rounded-xl border border-border-primary bg-card-primary p-24 shadow-card">
+    <section className="rounded-xl border border-border-primary bg-card-primary backdrop-blur-md p-24 shadow-card">
       <h2 className="mb-16 text-label-sm uppercase tracking-wide text-text-primary">
         {t('calendar:retrograde.title')}
       </h2>
