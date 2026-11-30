@@ -75,9 +75,9 @@ export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
           </div>
 
           <div className="flex flex-col items-center gap-[14px] md:gap-8">
-            {/* Desktop: 24/32 Medium, tracking 0.05em, 24px glyph (Figma has 32/48 SemiBold; the
-                24px tracked caps read calmer next to the title). Phones: meta/sm 12/18, tracking
-                0.1px, 20px glyph as in Figma. Colour link-default (accent). */}
+            {/* Desktop: typography/label/lg 24/32 Medium, tracking 0.05em, 24px glyph (was Figma
+                32/48 SemiBold; reduced so it does not compete with the title, Figma updated).
+                Phones: meta/sm 12/18, tracking 0.1px, 20px glyph. Colour link-default. */}
             <div
               className={`flex flex-wrap items-center justify-center gap-4 text-meta-sm uppercase tracking-[0.1px] text-accent md:gap-12 md:text-label-lg md:tracking-[0.05em] ${SHADOW}`}
             >
