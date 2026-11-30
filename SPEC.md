@@ -149,7 +149,7 @@ Frontend не обращается к KB по дате — только по `lu
 - **NavTabs** (desktop, по центру/справа): «СЕГОДНЯ» (Today, `/day/:today`) и «КАЛЕНДАРЬ МЕСЯЦА» (Monthly, `/calendar/:y/:m`). Активная вкладка подсвечена (`nav-tab/*-active`). На mobile — переносится в компактный вид (иконка «назад» + переключение, как в мобильном макете `top-bar`).
 - **LangSwitcher**: `EN | RU | UK`, активный язык — strong (вес 700, цвет `text-primary`), остальные — `lang-button/text-default`, hover `lang-button/text-hover` (#a88bff), разделитель `|`.
 
-Footer (обе страницы): «AuraLunar Ephemeris Engine · Sidereal & Tropical precision computation» слева; «Kyiv 50°27' N 30°31' E · © {year} AuraLunar» справа. Координаты берутся из активной локации.
+Footer (обе страницы): слева — подпись автора «Дизайн и разработка — Юлия Масалова» (UK «Юлія Масалова», EN «Yuliia Masalova») и строка источника расчётов «Расчёты: astronomy-engine · тропический зодиак · время вашего часового пояса» (ссылка на библиотеку). Прежний текст «Ephemeris Engine · Sidereal & Tropical» убран: сидерических расчётов нет, движок — astronomy-engine; «Kyiv 50°27' N 30°31' E · © {year} AuraLunar» справа. Координаты берутся из активной локации.
 
 ### 5.2. Экран Daily Forecast (`/day/:date`)
 
