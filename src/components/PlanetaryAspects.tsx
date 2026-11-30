@@ -21,7 +21,7 @@ export function PlanetaryAspects({ aspects }: PlanetaryAspectsProps) {
       : null;
 
   return (
-    <section className="rounded-xl border border-border-secondary bg-card-primary p-32 shadow-card">
+    <section className="rounded-xl border border-border-secondary bg-card-primary backdrop-blur-md p-32 shadow-card">
       <div className="mb-16 flex items-baseline justify-between gap-8 border-b border-border-secondary pb-16">
         <h2 className="text-label-md text-text-primary">{t('daily:aspects.title')}</h2>
         {range && <span className="text-caption-sm text-text-tertiary">{range}</span>}

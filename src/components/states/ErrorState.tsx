@@ -12,7 +12,7 @@ export function ErrorState({ message, onRetry, className = '' }: ErrorStateProps
   return (
     <div
       role="alert"
-      className={`flex flex-col items-center justify-center gap-16 rounded-xl border border-border-primary bg-card-primary p-32 text-center ${className}`}
+      className={`flex flex-col items-center justify-center gap-16 rounded-xl border border-border-primary bg-card-primary backdrop-blur-md p-32 text-center ${className}`}
     >
       <p className="text-label-md text-text-secondary">{message ?? t('state.errorTitle')}</p>
       {onRetry && (

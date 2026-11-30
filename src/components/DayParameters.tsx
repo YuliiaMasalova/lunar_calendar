@@ -53,7 +53,7 @@ export function DayParameters({ astro }: DayParametersProps) {
   }
 
   return (
-    <section className="rounded-xl border border-border-secondary bg-card-primary p-32 shadow-card">
+    <section className="rounded-xl border border-border-secondary bg-card-primary backdrop-blur-md p-32 shadow-card">
       <div className="mb-16 flex items-baseline justify-between gap-8 border-b border-border-secondary pb-16">
         <h2 className="text-label-md text-text-primary">{t('daily:parameters.title')}</h2>
         <span className="text-caption-sm text-text-tertiary">{locationLabel}</span>

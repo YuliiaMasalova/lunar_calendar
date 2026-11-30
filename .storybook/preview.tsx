@@ -9,6 +9,12 @@ import '@fontsource/poppins/600.css';
 import '@fontsource/poppins/700.css';
 import '../src/index.css';
 import '../src/i18n';
+import isChromatic from 'chromatic/isChromatic';
+import { freezeMotion } from '../src/utils/motion';
+
+// Chromatic snapshots must be stable: the starfield and the hero moon render one still
+// frame there (local Storybook keeps the motion so it can be reviewed).
+if (isChromatic()) freezeMotion();
 
 import { LocationProvider } from '../src/context/LocationContext';
 

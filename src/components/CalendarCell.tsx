@@ -68,7 +68,9 @@ export function statusClasses(
   } else {
     border = `${BORDER_DEFAULT[status]} ${BORDER_HOVER[status]} ${FILL_HOVER[status]}`;
   }
-  return `${width} ${fill} ${border}`;
+  // backdrop-blur: the cell fills are translucent; blurring melts the stars behind them so
+  // the page's starry sky never shows through as noise inside the data.
+  return `${width} ${fill} ${border} backdrop-blur-md`;
 }
 
 /** SPEC §5.3.5 / §6.6 — one day cell. */
@@ -87,7 +89,7 @@ export const CalendarCell = forwardRef<HTMLButtonElement, CalendarCellProps>(
         <div
           role="gridcell"
           aria-disabled="true"
-          className="pointer-events-none flex h-[128px] flex-col rounded-lg border border-border-secondary bg-bg-secondary/40 px-12 pb-12 pt-8 text-left opacity-40"
+          className="pointer-events-none flex h-[128px] flex-col rounded-lg border border-border-secondary bg-bg-secondary/40 backdrop-blur-md px-12 pb-12 pt-8 text-left opacity-40"
         >
           <span className="text-cal-lunar-day text-text-disabled">{dayNumber}</span>
         </div>
