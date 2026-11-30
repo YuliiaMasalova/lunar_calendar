@@ -50,7 +50,10 @@
   },
   "offline": "Офлайн · данные из кэша",
   "footer": {
-    "engine": "AuraLunar Ephemeris Engine · Sidereal & Tropical precision computation",
+    "credit": "Дизайн и разработка — Юлия Масалова",
+    "linksLabel": "Ссылки на проект",
+    "calcPrefix": "Расчёты:",
+    "calcDetails": "тропический зодиак · время вашего часового пояса",
     "copyright": "{{coords}} · © {{year}} AuraLunar"
   }
 }
