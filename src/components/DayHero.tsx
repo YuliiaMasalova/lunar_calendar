@@ -24,10 +24,10 @@ export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
     : null;
 
   return (
-    // md:py-[62px]: the Figma hero leaves 476px between header and category chips (24px page
-    // padding + section + 24px gap), so the 304px text block gets 62px above and below and
+    // md:py-[70px]: the Figma hero leaves 476px between header and category chips (24px page
+    // padding + section + 24px gap), so the 288px text block gets 70px above and below and
     // the background moon (418px) sits clear of the sticky header and the chips.
-    <section className="relative px-16 py-40 text-center md:py-[62px]">
+    <section className="relative px-16 py-40 text-center md:py-[70px]">
       <HeroBackground phaseAngle={astro.moon_phase_angle} latitude={astro.location.lat} />
       {/* Figma hero-text 36:817 (desktop) / Celestial orb 278:4572 (mobile): eyebrow -32-> lunar
           day -40-> moon sign -8-> motto on desktop; an even 14px rhythm on phones. */}
@@ -75,18 +75,19 @@ export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
           </div>
 
           <div className="flex flex-col items-center gap-[14px] md:gap-8">
-            {/* display/calendar-date 32/48 SemiBold + 32px glyph on desktop; meta/sm 12/18
-                (tracking 0.1px) + 20px glyph on phones. Colour link-default (accent). */}
+            {/* Desktop: 24/32 Medium, tracking 0.15em, 24px glyph (Figma has 32/48 SemiBold; the
+                24px tracked caps read calmer next to the title). Phones: meta/sm 12/18, tracking
+                0.1px, 20px glyph as in Figma. Colour link-default (accent). */}
             <div
-              className={`flex flex-wrap items-center justify-center gap-4 text-meta-sm uppercase tracking-[0.1px] text-accent md:gap-12 md:text-display-cal md:tracking-normal ${SHADOW}`}
+              className={`flex flex-wrap items-center justify-center gap-4 text-meta-sm uppercase tracking-[0.1px] text-accent md:gap-12 md:text-label-lg md:tracking-[0.15em] ${SHADOW}`}
             >
               <span className="flex items-center gap-4 md:gap-12">
                 {t('daily:moonIn')} {signName.toUpperCase()}
                 <ZodiacIcon
                   sign={astro.zodiac_sign}
                   title={signName}
-                  size={32}
-                  className="h-20 w-20 md:h-32 md:w-32"
+                  size={24}
+                  className="h-20 w-20 md:h-24 md:w-24"
                 />
               </span>
               {transitionName && astro.zodiac_transition_sign && (
@@ -95,8 +96,8 @@ export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
                   <ZodiacIcon
                     sign={astro.zodiac_transition_sign}
                     title={transitionName}
-                    size={32}
-                    className="h-20 w-20 md:h-32 md:w-32"
+                    size={24}
+                    className="h-20 w-20 md:h-24 md:w-24"
                   />
                 </span>
               )}
