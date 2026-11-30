@@ -24,67 +24,93 @@ export function DayHero({ astro, motto, eyebrow, symbols = [] }: DayHeroProps) {
     : null;
 
   return (
-    // md:py-[110px]: the Figma hero leaves 476px between header and category chips, so the
-    // background moon sits fully clear of both instead of sliding under the sticky header
-    // and over the chips.
-    <section className="relative px-16 py-40 text-center md:py-[110px]">
+    // md:py-[62px]: the Figma hero leaves 476px between header and category chips (24px page
+    // padding + section + 24px gap), so the 304px text block gets 62px above and below and
+    // the background moon (418px) sits clear of the sticky header and the chips.
+    <section className="relative px-16 py-40 text-center md:py-[62px]">
       <HeroBackground phaseAngle={astro.moon_phase_angle} latitude={astro.location.lat} />
-      <div className="relative z-10 flex flex-col items-center gap-16">
+      {/* Figma hero-text 36:817 (desktop) / Celestial orb 278:4572 (mobile): eyebrow -32-> lunar
+          day -40-> moon sign -8-> motto on desktop; an even 14px rhythm on phones. */}
+      <div className="relative z-10 flex flex-col items-center gap-[14px] md:gap-32">
         {/* Shade between the moon and the text (inside this stacking context, so it sits
             above the moon but below the words). */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -inset-x-48 -inset-y-40 -z-10 bg-hero-scrim opacity-60 md:opacity-100"
         />
-        <p className={`text-label-sm uppercase tracking-[0.2em] text-status-favorable ${SHADOW}`}>
+        {/* label/md 16/24 Medium (meta/sm 12/18 on phones), heading-accent, no tracking. */}
+        <p className={`text-meta-sm uppercase text-text-heading-accent md:text-label-md ${SHADOW}`}>
           {eyebrow}
         </p>
 
-        <h1 className="text-display-cal text-text-primary md:text-display-lunar">
-          {t('daily:lunarDay', { days })}
-        </h1>
+        <div className="flex flex-col items-center gap-[14px] md:gap-40">
+          {/* Lunar day + its symbol (the symbol is not in Figma; it uses the hero's type ramp). */}
+          <div className="flex flex-col items-center gap-[14px] md:gap-8">
+            <h1 className="text-display-cal text-text-primary md:text-display-lunar">
+              {t('daily:lunarDay', { days })}
+            </h1>
 
-        {/* Symbol of the day, right under the lunar day it belongs to. With several lunar
-            days each symbol is prefixed by its day so it is clear which is which. */}
-        {symbols.length > 0 && (
-          <p
-            // Phones: label and each lunar day on their own lines; wider screens: one line.
-            className={`flex flex-col items-center gap-4 md:flex-row md:flex-wrap md:items-baseline md:justify-center md:gap-x-12 ${SHADOW}`}
-          >
-            <span className="text-label-sm uppercase tracking-[0.2em] text-text-tertiary">
-              {t('daily:symbolOfDay')}
-            </span>
-            {symbols.map((s, i) => (
-              <span key={s.lunarDay} className="text-label-md text-text-primary">
-                {symbols.length > 1 && (
-                  <span className="text-text-tertiary">
-                    {s.lunarDay} {t('calendar:lunarDaySuffix')} —{' '}
+            {/* With several lunar days each symbol is prefixed by its day so it is clear which
+                is which. Phones: label and each day on their own lines; wider: one line. */}
+            {symbols.length > 0 && (
+              <p
+                className={`flex flex-col items-center gap-4 text-meta-sm md:flex-row md:flex-wrap md:items-baseline md:justify-center md:gap-x-12 md:text-label-md ${SHADOW}`}
+              >
+                <span className="uppercase text-text-tertiary">{t('daily:symbolOfDay')}</span>
+                {symbols.map((s, i) => (
+                  <span key={s.lunarDay} className="text-text-primary">
+                    {symbols.length > 1 && (
+                      <span className="text-text-tertiary">
+                        {s.lunarDay} {t('calendar:lunarDaySuffix')} —{' '}
+                      </span>
+                    )}
+                    {s.symbol}
+                    {i < symbols.length - 1 && (
+                      <span className="ml-12 hidden text-text-tertiary md:inline">/</span>
+                    )}
                   </span>
-                )}
-                {s.symbol}
-                {i < symbols.length - 1 && (
-                  <span className="ml-12 hidden text-text-tertiary md:inline">/</span>
-                )}
+                ))}
+              </p>
+            )}
+          </div>
+
+          <div className="flex flex-col items-center gap-[14px] md:gap-8">
+            {/* display/calendar-date 32/48 SemiBold + 32px glyph on desktop; meta/sm 12/18
+                (tracking 0.1px) + 20px glyph on phones. Colour link-default (accent). */}
+            <div
+              className={`flex flex-wrap items-center justify-center gap-4 text-meta-sm uppercase tracking-[0.1px] text-accent md:gap-12 md:text-display-cal md:tracking-normal ${SHADOW}`}
+            >
+              <span className="flex items-center gap-4 md:gap-12">
+                {t('daily:moonIn')} {signName.toUpperCase()}
+                <ZodiacIcon
+                  sign={astro.zodiac_sign}
+                  title={signName}
+                  size={32}
+                  className="h-20 w-20 md:h-32 md:w-32"
+                />
               </span>
-            ))}
-          </p>
-        )}
+              {transitionName && astro.zodiac_transition_sign && (
+                <span className="flex items-center gap-4 md:gap-12">
+                  ➔ {transitionName.toUpperCase()}
+                  <ZodiacIcon
+                    sign={astro.zodiac_transition_sign}
+                    title={transitionName}
+                    size={32}
+                    className="h-20 w-20 md:h-32 md:w-32"
+                  />
+                </span>
+              )}
+            </div>
 
-        <div className={`flex flex-wrap items-center justify-center gap-8 text-accent ${SHADOW}`}>
-          <span className="text-label-md tracking-[0.15em]">{t('daily:moonIn')}</span>
-          <span className="flex items-center gap-8 text-label-md tracking-[0.15em]">
-            {signName.toUpperCase()}
-            <ZodiacIcon sign={astro.zodiac_sign} title={signName} />
-          </span>
-          {transitionName && astro.zodiac_transition_sign && (
-            <span className="flex items-center gap-8 text-label-md tracking-[0.15em]">
-              ➔ {transitionName.toUpperCase()}
-              <ZodiacIcon sign={astro.zodiac_transition_sign} title={transitionName} />
-            </span>
-          )}
+            {/* label/md 16/24 Medium on desktop; caption/sm 12/18 Regular, tracking 0.25px on
+                phones. Colour body-primary. */}
+            <p
+              className={`max-w-2xl text-caption-sm tracking-[0.25px] text-text-secondary md:text-label-md md:tracking-normal ${SHADOW}`}
+            >
+              {motto}
+            </p>
+          </div>
         </div>
-
-        <p className={`max-w-2xl text-label-md-regular text-text-secondary ${SHADOW}`}>{motto}</p>
       </div>
     </section>
   );
