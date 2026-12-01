@@ -90,6 +90,19 @@ export function formatLocalDate(
   }).format(instant);
 }
 
+/**
+ * Calendar date plus local "HH:mm" of a UTC instant in `timeZone`, e.g.
+ * "3 октября 2026 г., 09:12" — for events whose exact moment matters (eclipse maximum,
+ * retrograde stations).
+ */
+export function formatLocalDateTime(
+  instant: Date,
+  timeZone: string,
+  locale = 'ru-RU',
+): string {
+  return `${formatLocalDate(instant, timeZone, locale)}, ${formatLocalTime(instant, timeZone)}`;
+}
+
 /** The device's IANA timezone, with a safe fallback. */
 export function deviceTimeZone(): string {
   try {

@@ -11,7 +11,7 @@ import {
   computeRetrogradePeriods,
   computeYearEclipses,
 } from '../astro/AstroCalculator';
-import { deviceTimeZone, formatLocalDate } from '../../utils/timezone';
+import { deviceTimeZone, formatLocalDateTime } from '../../utils/timezone';
 import { localeOf } from '../../utils/format';
 import i18n from '../../i18n';
 import {
@@ -264,7 +264,10 @@ export function getRetrogradesForYear(year: number, lang = 'ru'): RetrogradePlan
 
   for (const p of periods) {
     const entry = byPlanet.get(p.planet) ?? { ranges: [], signs: new Set<string>() };
-    entry.ranges.push(`${formatLocalDate(p.startUtc, tz, locale)} — ${formatLocalDate(p.endUtc, tz, locale)}`);
+    // Exact station moments (start/end of the retrograde motion), in the user's local time.
+    entry.ranges.push(
+      `${formatLocalDateTime(p.startUtc, tz, locale)} — ${formatLocalDateTime(p.endUtc, tz, locale)}`,
+    );
     for (const s of p.signs) entry.signs.add(ctx.t(`common:zodiac.${s}`));
     byPlanet.set(p.planet, entry);
   }
@@ -300,7 +303,8 @@ export function getEclipsesForYear(year: number, lang = 'ru'): EclipseEntry[] {
     const subtype = ctx.t(`daily:kb.eclipse.kind.${e.eclipseKind}`, { defaultValue: e.eclipseKind });
     result.push({
       event: kb ? kb.type : ctx.t(`daily:kb.eclipse.event.${e.kind}`),
-      date: formatLocalDate(e.peakUtc, tz, locale),
+      // Moment of the eclipse maximum, in the user's local time.
+      date: formatLocalDateTime(e.peakUtc, tz, locale),
       type: `${kindLabel} (${subtype})`,
       zodiac_position: ctx.t(`common:zodiac.${e.sign}`),
       description: kb?.description ?? '',
