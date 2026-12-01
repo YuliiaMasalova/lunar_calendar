@@ -58,6 +58,8 @@ export interface LunarDaySpan {
 export interface AstroData {
   date: ISODate;
   location: GeoLocation;
+  /** IANA timezone of the location; every time in this object is in it. */
+  time_zone: string;
   lunar_day_number: number;
   lunar_days: number[];
   lunar_day_transition_time: string | null; // HH:mm or null

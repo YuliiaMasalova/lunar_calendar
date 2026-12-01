@@ -6,22 +6,26 @@ import {
   getRetrogradesForYear,
 } from '../services/knowledge/KnowledgeService';
 import { useMonthAstro } from '../hooks/useAstro';
-import { buildMonthMatrix, isValidYearMonth, toISODate } from '../utils/date';
+import { buildMonthMatrix, isValidYearMonth, parseISODate, toISODate } from '../utils/date';
+import { todayIn } from '../utils/timezone';
+import { useLocation } from '../context/LocationContext';
 import { MonthSelector } from '../components/MonthSelector';
 import { CalendarGrid } from '../components/CalendarGrid';
 import { StatusLegend } from '../components/StatusLegend';
 import { RetrogradeBlock } from '../components/RetrogradeBlock';
 import { EclipseBlock } from '../components/EclipseBlock';
 
-function currentPath(): string {
-  const now = new Date();
-  return `/calendar/${now.getFullYear()}/${now.getMonth() + 1}`;
+/** Current month in the chosen city's timezone. */
+function currentPath(timeZone: string): string {
+  const [y, m] = todayIn(timeZone).split('-').map(Number);
+  return `/calendar/${y}/${m}`;
 }
 
 export function MonthlyCalendar() {
   const { year, month } = useParams<{ year: string; month: string }>();
   const navigate = useNavigate();
   const { t, i18n } = useTranslation();
+  const { location, timeZone } = useLocation();
 
   const y = Number(year);
   const m = Number(month);
@@ -35,17 +39,18 @@ export function MonthlyCalendar() {
 
   // Year-level reference data computed from the real ephemeris (memoized per year).
   const retrograde_planets = useMemo(
-    () => (valid ? getRetrogradesForYear(y, i18n.language) : []),
-    [valid, y, i18n.language],
+    () => (valid ? getRetrogradesForYear(y, i18n.language, timeZone) : []),
+    [valid, y, i18n.language, timeZone],
   );
   const eclipses = useMemo(
-    () => (valid ? getEclipsesForYear(y, i18n.language) : []),
-    [valid, y, i18n.language],
+    () => (valid ? getEclipsesForYear(y, i18n.language, timeZone) : []),
+    [valid, y, i18n.language, timeZone],
   );
 
-  if (!valid) return <Navigate to={currentPath()} replace />;
+  if (!valid) return <Navigate to={currentPath(timeZone)} replace />;
 
-  const today = new Date();
+  // Today is the chosen city's date, which can differ from the device's near midnight.
+  const today = parseISODate(todayIn(timeZone)) ?? new Date();
   const selectedDate =
     today.getFullYear() === y && today.getMonth() + 1 === m ? today : null;
 
@@ -79,8 +84,8 @@ export function MonthlyCalendar() {
       />
 
       <div className="grid gap-24 md:grid-cols-2">
-        <RetrogradeBlock items={retrograde_planets} />
-        <EclipseBlock items={eclipses} year={y} />
+        <RetrogradeBlock items={retrograde_planets} city={location.city} />
+        <EclipseBlock items={eclipses} year={y} city={location.city} />
       </div>
     </div>
   );

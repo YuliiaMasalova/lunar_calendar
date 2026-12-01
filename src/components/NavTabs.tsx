@@ -1,15 +1,18 @@
 import { NavLink, useLocation } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
-import { todayISO } from '../utils/date';
+import { todayIn } from '../utils/timezone';
+import { useLocation as useCity } from '../context/LocationContext';
 
 /** SPEC §5.1 / §9.10 — Today / Monthly navigation tabs. */
 export function NavTabs() {
   const { t } = useTranslation();
   const { pathname } = useLocation();
 
-  const today = todayISO();
-  const now = new Date();
-  const calendarPath = `/calendar/${now.getFullYear()}/${now.getMonth() + 1}`;
+  // Today and the current month in the chosen city's timezone.
+  const { timeZone } = useCity();
+  const today = todayIn(timeZone);
+  const [cy, cm] = today.split('-').map(Number);
+  const calendarPath = `/calendar/${cy}/${cm}`;
 
   const isToday = pathname.startsWith('/day');
   const isCalendar = pathname.startsWith('/calendar');

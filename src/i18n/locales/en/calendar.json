@@ -4,6 +4,7 @@
   "prevMonth": "Previous month",
   "nextMonth": "Next month",
   "selectMonth": "Select month",
+  "localTime": "Local time: {{city}}",
   "lunarDaySuffix": "ld",
   "legendTitle": "Status legend",
   "retrograde": {

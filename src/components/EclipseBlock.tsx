@@ -3,18 +3,27 @@ import type { EclipseEntry } from '../types/reference';
 import { EmptyState } from './states/EmptyState';
 
 interface EclipseBlockProps {
+  /** City whose local time the dates and times are in. */
+  city?: string;
   items: EclipseEntry[];
   year: number;
 }
 
 /** SPEC §5.3.8 — eclipses reference (year-bound data). */
-export function EclipseBlock({ items, year }: EclipseBlockProps) {
+export function EclipseBlock({ city, items, year }: EclipseBlockProps) {
   const { t } = useTranslation();
   return (
     <section className="rounded-xl border border-border-primary bg-card-primary backdrop-blur-md p-24 shadow-card">
-      <h2 className="mb-16 text-label-sm uppercase tracking-wide text-text-primary">
-        {t('calendar:eclipse.title', { year })}
-      </h2>
+      <div className="mb-16 flex flex-wrap items-baseline justify-between gap-8">
+        <h2 className="text-label-sm uppercase tracking-wide text-text-primary">
+          {t('calendar:eclipse.title', { year })}
+        </h2>
+        {city && (
+          <span className="text-caption-sm text-text-tertiary">
+            {t('calendar:localTime', { city })}
+          </span>
+        )}
+      </div>
       {items.length === 0 ? (
         <EmptyState message={t('calendar:eclipse.empty')} />
       ) : (

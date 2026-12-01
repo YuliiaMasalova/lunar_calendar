@@ -1,5 +1,5 @@
 import type { AstroData, GeoLocation, ISODate } from '../types/astro';
-import { deviceTimeZone } from '../utils/timezone';
+import { timeZoneAt } from '../utils/timezone';
 import { computeAstro } from './astro/AstroCalculator';
 import { lunarDayStatus } from './knowledge/KnowledgeService';
 
@@ -10,17 +10,18 @@ export interface LunarEngineService {
 
 /**
  * Real astronomy engine (astronomy-engine) as Layer A — no external API, offline,
- * no key. Timezone comes from the device (SPEC §6.1/§6.2); coordinates from the
- * user's chosen location. Output keeps the exact AstroData contract the UI expects.
+ * no key. Coordinates and timezone both come from the user's chosen location (the
+ * timezone is looked up from the coordinates), so times are the city's local time. Output keeps the exact AstroData contract the UI expects.
  */
 export class AstronomyLunarEngine implements LunarEngineService {
   async getForDate(date: ISODate, location: GeoLocation): Promise<AstroData> {
-    const timeZone = deviceTimeZone();
+    const timeZone = timeZoneAt(location.lat, location.lon);
     const c = computeAstro(date, location.lat, location.lon, timeZone);
 
     return {
       date,
       location,
+      time_zone: timeZone,
       lunar_day_number: c.lunarDays[0],
       lunar_days: c.lunarDays,
       lunar_day_transition_time: c.lunarDayTransitionTime,

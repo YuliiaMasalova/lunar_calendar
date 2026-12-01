@@ -11,6 +11,7 @@ export const KYIV: GeoLocation = { lat: 50.45, lon: 30.52, city: 'Kyiv' };
 export const astro15: AstroData = {
   date: '2027-10-15',
   location: KYIV,
+  time_zone: 'Europe/Kyiv',
   lunar_day_number: 15,
   lunar_days: [15],
   lunar_day_transition_time: null,

@@ -11,11 +11,14 @@ import {
 import type { GeoLocation } from '../types/astro';
 import { DEFAULT_LOCATION, CITIES } from '../data/cities';
 import { roundCoord } from '../utils/date';
+import { timeZoneAt } from '../utils/timezone';
 
 type DetectStatus = 'idle' | 'detecting' | 'error';
 
 interface LocationContextValue {
   location: GeoLocation;
+  /** IANA timezone of `location` — all dates/times in the app are in this zone. */
+  timeZone: string;
   status: DetectStatus;
   setLocation: (loc: GeoLocation) => void;
   detect: () => void;
@@ -125,9 +128,11 @@ export function LocationProvider({ children }: { children: ReactNode }) {
     }
   }, [detect]);
 
+  const timeZone = useMemo(() => timeZoneAt(location.lat, location.lon), [location]);
+
   const value = useMemo<LocationContextValue>(
-    () => ({ location, status, setLocation, detect }),
-    [location, status, setLocation, detect],
+    () => ({ location, timeZone, status, setLocation, detect }),
+    [location, timeZone, status, setLocation, detect],
   );
 
   return <LocationContext.Provider value={value}>{children}</LocationContext.Provider>;
