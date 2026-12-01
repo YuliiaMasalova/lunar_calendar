@@ -2,6 +2,7 @@ import { useTranslation } from 'react-i18next';
 import type { AstroData } from '../types/astro';
 import { formatLatitude } from '../utils/format';
 import { momentLabel } from '../utils/cellLabels';
+import { utcOffsetLabel, zonedToUtc } from '../utils/timezone';
 
 interface DayParametersProps {
   astro: AstroData;
@@ -15,7 +16,10 @@ interface DayParametersProps {
  */
 export function DayParameters({ astro }: DayParametersProps) {
   const { t } = useTranslation();
-  const locationLabel = `${astro.location.city.toUpperCase()} · ${formatLatitude(astro.location.lat)}`;
+  // All times below are the place's local time; show its UTC offset on that date (DST-aware).
+  const [yy, mm, dd] = astro.date.split('-').map(Number);
+  const offset = utcOffsetLabel(astro.time_zone, zonedToUtc(yy, mm, dd, 12, 0, astro.time_zone));
+  const locationLabel = `${astro.location.city.toUpperCase()} · ${formatLatitude(astro.location.lat)} · ${offset}`;
 
   const rows: { label: string; value: string; danger?: boolean }[] = [];
 

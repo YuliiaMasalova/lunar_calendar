@@ -1,7 +1,9 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import type { AstroData, ISODate } from '../types/astro';
-import { buildMonthMatrix, isSameDay, toISODate } from '../utils/date';
+import { buildMonthMatrix, isSameDay, parseISODate, toISODate } from '../utils/date';
+import { todayIn } from '../utils/timezone';
+import { useLocation } from '../context/LocationContext';
 import { weekdayLabels } from '../utils/format';
 import { CalendarCell } from './CalendarCell';
 import { CalendarListItem } from './CalendarListItem';
@@ -35,7 +37,8 @@ export function CalendarGrid({
   const { t, i18n } = useTranslation();
   const weeks = useMemo(() => buildMonthMatrix(year, month), [year, month]);
   const labels = useMemo(() => weekdayLabels(i18n.language), [i18n.language]);
-  const today = new Date();
+  const { timeZone } = useLocation();
+  const today = parseISODate(todayIn(timeZone)) ?? new Date();
 
   // Mobile layout: a vertical list of in-month days (Figma node 249:2481).
   const monthDays = useMemo(

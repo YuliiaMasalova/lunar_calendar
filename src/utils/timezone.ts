@@ -1,5 +1,7 @@
+import tzlookup from '@photostructure/tz-lookup';
+
 /**
- * IANA-timezone helpers built on Intl (no external deps).
+ * IANA-timezone helpers built on Intl, plus an offline coordinates -> timezone lookup.
  * astronomy-engine works in UTC; these convert a user's local calendar day to
  * UTC instants and format UTC instants back into the user's local HH:mm.
  */
@@ -110,4 +112,53 @@ export function deviceTimeZone(): string {
   } catch {
     return 'Europe/Kyiv';
   }
+}
+
+// --- timezone of a place ----------------------------------------------------
+
+const zoneCache = new Map<string, string>();
+
+function isValidZone(zone: string): boolean {
+  try {
+    new Intl.DateTimeFormat('en-US', { timeZone: zone });
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/**
+ * IANA timezone of a point on Earth (offline lookup), e.g. (40.71, -74.01) ->
+ * "America/New_York". All dates and times for a chosen city are computed and shown in
+ * the city's own time, not the device's. Falls back to the device zone if the lookup
+ * fails or the browser does not know the zone.
+ */
+export function timeZoneAt(lat: number, lon: number): string {
+  const key = `${lat.toFixed(2)},${lon.toFixed(2)}`;
+  let zone = zoneCache.get(key);
+  if (!zone) {
+    try {
+      const found = tzlookup(lat, lon);
+      zone = isValidZone(found) ? found : deviceTimeZone();
+    } catch {
+      zone = deviceTimeZone();
+    }
+    zoneCache.set(key, zone);
+  }
+  return zone;
+}
+
+/** Today's date "YYYY-MM-DD" in `timeZone` (the chosen city may already be on another day). */
+export function todayIn(timeZone: string): string {
+  return formatLocalIsoDate(new Date(), timeZone);
+}
+
+/** "UTC+2", "UTC−4", "UTC+5:30" for `timeZone` at `instant` (daylight saving included). */
+export function utcOffsetLabel(timeZone: string, instant: Date = new Date()): string {
+  const minutes = Math.round(tzOffsetMs(instant, timeZone) / 60000);
+  const sign = minutes < 0 ? '−' : '+';
+  const abs = Math.abs(minutes);
+  const h = Math.floor(abs / 60);
+  const m = abs % 60;
+  return `UTC${sign}${h}${m ? `:${String(m).padStart(2, '0')}` : ''}`;
 }

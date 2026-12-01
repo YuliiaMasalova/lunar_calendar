@@ -4,6 +4,7 @@
   "prevMonth": "Предыдущий месяц",
   "nextMonth": "Следующий месяц",
   "selectMonth": "Выбрать месяц",
+  "localTime": "Местное время: {{city}}",
   "lunarDaySuffix": "лд",
   "legendTitle": "Легенда статусов",
   "retrograde": {

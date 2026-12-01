@@ -4,6 +4,7 @@
   "prevMonth": "Попередній місяць",
   "nextMonth": "Наступний місяць",
   "selectMonth": "Обрати місяць",
+  "localTime": "Місцевий час: {{city}}",
   "lunarDaySuffix": "лд",
   "legendTitle": "Легенда статусів",
   "retrograde": {

@@ -52,7 +52,7 @@
   "footer": {
     "credit": "Design & development — Yuliia Masalova",
     "calcPrefix": "Calculations:",
-    "calcDetails": "tropical zodiac · your local time zone",
+    "calcDetails": "tropical zodiac · time of the selected city",
     "copyright": "{{coords}} · © {{year}} AuraLunar"
   }
 }

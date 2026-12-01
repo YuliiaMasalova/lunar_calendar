@@ -255,9 +255,12 @@ export function buildDayCard(astro: AstroData, lang: string): DayCardResult {
 // --- year reference blocks -------------------------------------------------
 
 /** Retrograde planets active in `year`, mapped to KB interpretations. */
-export function getRetrogradesForYear(year: number, lang = 'ru'): RetrogradePlanet[] {
+export function getRetrogradesForYear(
+  year: number,
+  lang = 'ru',
+  tz: string = deviceTimeZone(),
+): RetrogradePlanet[] {
   const ctx = new Ctx(lang);
-  const tz = deviceTimeZone();
   const locale = localeOf(lang);
   const periods = computeRetrogradePeriods(year, tz);
   const byPlanet = new Map<PlanetId, { ranges: string[]; signs: Set<string> }>();
@@ -287,9 +290,12 @@ export function getRetrogradesForYear(year: number, lang = 'ru'): RetrogradePlan
 }
 
 /** Eclipses in `year`, mapped to KB descriptions by zodiac sign. */
-export function getEclipsesForYear(year: number, lang = 'ru'): EclipseEntry[] {
+export function getEclipsesForYear(
+  year: number,
+  lang = 'ru',
+  tz: string = deviceTimeZone(),
+): EclipseEntry[] {
   const ctx = new Ctx(lang);
-  const tz = deviceTimeZone();
   const locale = localeOf(lang);
   const eclipses = computeYearEclipses(year, tz);
   const result: EclipseEntry[] = [];

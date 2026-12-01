@@ -4,7 +4,14 @@ import { Footer } from './components/Footer';
 import { Starfield } from './components/Starfield';
 import { DailyForecast } from './pages/DailyForecast';
 import { MonthlyCalendar } from './pages/MonthlyCalendar';
-import { todayISO } from './utils/date';
+import { todayIn } from './utils/timezone';
+import { useLocation } from './context/LocationContext';
+
+/** Redirect to today's forecast: today in the chosen city's timezone. */
+function TodayRedirect() {
+  const { timeZone } = useLocation();
+  return <Navigate to={`/day/${todayIn(timeZone)}`} replace />;
+}
 
 export function App() {
   return (
@@ -13,10 +20,10 @@ export function App() {
       <Header />
       <main className="flex-1">
         <Routes>
-          <Route path="/" element={<Navigate to={`/day/${todayISO()}`} replace />} />
+          <Route path="/" element={<TodayRedirect />} />
           <Route path="/day/:date" element={<DailyForecast />} />
           <Route path="/calendar/:year/:month" element={<MonthlyCalendar />} />
-          <Route path="*" element={<Navigate to={`/day/${todayISO()}`} replace />} />
+          <Route path="*" element={<TodayRedirect />} />
         </Routes>
       </main>
       <Footer />

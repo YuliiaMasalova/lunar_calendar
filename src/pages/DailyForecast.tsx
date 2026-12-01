@@ -4,7 +4,9 @@ import { useTranslation } from 'react-i18next';
 import type { CategoryKey } from '../types/content';
 import { useAstro } from '../hooks/useAstro';
 import { useDayCard } from '../hooks/useDayCard';
-import { isSameDay, parseISODate, todayISO } from '../utils/date';
+import { parseISODate } from '../utils/date';
+import { todayIn } from '../utils/timezone';
+import { useLocation } from '../context/LocationContext';
 import { formatDateLong } from '../utils/format';
 import { DayHero } from '../components/DayHero';
 import { CategoryTabs } from '../components/CategoryTabs';
@@ -20,22 +22,25 @@ export function DailyForecast() {
   const { t, i18n } = useTranslation();
   const [activeCategory, setActiveCategory] = useState<CategoryKey>('health_and_body');
   const panelId = useId();
+  const { timeZone } = useLocation();
+  const todayIso = todayIn(timeZone);
 
   const parsed = date ? parseISODate(date) : null;
 
-  const iso = parsed ? date! : todayISO();
+  const iso = parsed ? date! : todayIso;
   const astroQuery = useAstro(iso);
   const dayCard = useDayCard(astroQuery.data);
 
   // Invalid URL -> soft redirect to today (SPEC §6.4).
   useEffect(() => {
-    if (date && !parsed) navigate(`/day/${todayISO()}`, { replace: true });
-  }, [date, parsed, navigate]);
+    if (date && !parsed) navigate(`/day/${todayIso}`, { replace: true });
+  }, [date, parsed, navigate, todayIso]);
 
-  if (date && !parsed) return <Navigate to={`/day/${todayISO()}`} replace />;
+  if (date && !parsed) return <Navigate to={`/day/${todayIso}`} replace />;
 
-  const targetDate = parsed ?? new Date();
-  const isToday = isSameDay(targetDate, new Date());
+  const targetDate = parsed ?? parseISODate(todayIso) ?? new Date();
+  // Today in the chosen city's timezone, not the device's.
+  const isToday = iso === todayIso;
   const eyebrow = isToday
     ? t('daily:eyebrowToday')
     : formatDateLong(targetDate, i18n.language);
